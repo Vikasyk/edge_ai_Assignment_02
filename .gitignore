@@ -1,0 +1,8 @@
+# Only the hand-in files are tracked; everything the scripts regenerate stays local.
+__pycache__/
+*.pyc
+results/*
+!results/dataset_team12_full_com.npz
+custom_partitions/
+llm_log.md
+*.pdf
