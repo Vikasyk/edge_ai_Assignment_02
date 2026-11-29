@@ -1,0 +1,11 @@
+# Team 12 fallback partition table for the 16 MB flash of the N16R8.
+# Use it ONLY if no Partition Scheme in the Tools menu gives LittleFS enough room (check fs_total in INFO).
+# To use it: copy this file into the doorbell_board/ sketch folder (next to doorbell_board.ino), keep
+# Tools > Flash Size = 16MB, and upload again. Delete the copy to go back to the menu's scheme.
+# LittleFS.begin() looks for the data partition labelled "spiffs", so that is its name here.
+# Name,   Type, SubType,  Offset,   Size,     Flags
+nvs,      data, nvs,      0x9000,   0x5000,
+otadata,  data, ota,      0xe000,   0x2000,
+app0,     app,  ota_0,    0x10000,  0x300000,
+spiffs,   data, spiffs,   0x310000, 0xCE0000,
+coredump, data, coredump, 0xFF0000, 0x10000,
